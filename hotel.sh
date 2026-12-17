@@ -15,11 +15,6 @@ az storage container create -n fridge --account-name $ST --auth-mode login -o no
 echo "Fresh pizza for my pet" > pizza.txt
 az storage blob upload --account-name $ST -c fridge -n pizza.txt -f pizza.txt --auth-mode key
 
-# Mary: food inspector
-az ad user create --display-name "Mary Inspector" --user-principal-name mary@$DOMAIN \
-  --password "$PW" --force-change-password-next-sign-in true -o table
-az role assignment create --assignee mary@$DOMAIN --role Reader --scope $STOREROOM -o table
-az role assignment create --assignee mary@$DOMAIN --role "Storage Blob Data Reader" --scope $FRIDGE -o table
 
 # Bella: manager
 az ad user create --display-name "Bella Manager" --user-principal-name bella@$DOMAIN \
