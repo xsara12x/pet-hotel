@@ -30,3 +30,8 @@ az role assignment create --assignee bella@$DOMAIN --role Contributor --scope $F
 az ad user create --display-name "Emily Visitor" --user-principal-name emily@$DOMAIN \
   --password "$PW" --force-change-password-next-sign-in true -o table
 az role assignment create --assignee emily@$DOMAIN --role Reader --scope $FLOOR -o table
+
+# Night guard: walks around at night and checks everything is in place
+az ad user create --display-name "Nora Nightguard" --user-principal-name nora@$DOMAIN \
+  --password "$PW" --force-change-password-next-sign-in true -o table
+az role assignment create --assignee nora@$DOMAIN --role Reader --scope $FLOOR -o table
